@@ -12,18 +12,15 @@ class CreateStatus extends Status
     public function create()
     {
         $status = $this->model;
-        $status->status_name        =   Str::upper($this->status['Name']);
+        $status->name        =   Str::upper($this->status['Name']);
 
         try{
             if($status->save())
             {
                 $this->statusStatus = true;
                 $this->status = $status;                
-            }else{
-                $this->statusStatus = false;
             }
         }catch(QueryException $e){
-            $this->statusStatus = false;
             $this->statusMessage = DatabaseErrors::handle($e);
             Log::warning($this->statusMessage);
         }
