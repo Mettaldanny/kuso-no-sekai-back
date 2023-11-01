@@ -1,0 +1,34 @@
+<?php
+
+namespace App\Http\Controllers\Company\Applications;
+use Illuminate\Support\Facades\Log;
+use App\Http\Controllers\Company\Applications\Company;
+use Illuminate\Database\QueryException;
+use App\ErrorHandler\DatabaseErrors;
+
+class CreateCompany extends Company
+{
+    public function create()
+    {
+        $company = new $this->model;
+        $company->name          =   Str::upper($this->company['Name']);
+        $company->social_reason =   Str::upper($this->company['Social_Reason']);
+        $company->ruc           =   $this->company['Ruc'];
+        $company->address       =   Str::upper($this->company['Address']) ?? NULL;
+        $company->status_id     =   1;
+
+        try{
+            if( $company->save()){
+               $this->companyStatus = true;
+               $this->company = $company;
+           }else{
+               $this->companyStatus = false;
+           }
+        }catch(QueryException $e){
+        
+            $this->companyStatus = false;
+            $this->companyMessage = DatabaseErrors::handle($e);
+            Log::info($this->companyMessage);
+        }
+    }
+}
