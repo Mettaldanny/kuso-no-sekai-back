@@ -16,12 +16,8 @@ class UpdateCategory extends Category
       try {
           if($this->sql->update($this->category)){
               $this->categoryStatus = true;
-          }else{
-              $this->categoryStatus = false;
           }
       }catch(QueryException $e) {
-          
-        $this->categoryStatus = false;
         $this->categoryMessage = DatabaseErrors::handle($e);
         Log::warning($this->categoryMessage);
       }
