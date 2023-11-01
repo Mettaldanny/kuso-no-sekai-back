@@ -15,16 +15,14 @@ class UpdateProvider extends Provider
       $this->sql->where('provider_id', $id);
 
       try {
-          if($this->sql->update($this->provider)){
+          if($this->sql->update($this->provider))
+          {
               $this->providerStatus = true;
-          }else{
-              $this->providerStatus = false;
           }
       }catch(QueryException $error){
 
         $this->providerMessage = DatabaseErrors::handle($error);
         Log::info($this->providerMessage);
-        $this->providerStatus = false;
       }
     }
 }
