@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers\Company\Applications;
+
 use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\Company\Applications\Company;
 use Illuminate\Database\QueryException;
@@ -18,17 +19,17 @@ class CreateCompany extends Company
         $company->status_id     =   1;
 
         try{
-            if( $company->save()){
+            if($company->save())
+            {
                $this->companyStatus = true;
                $this->company = $company;
-           }else{
-               $this->companyStatus = false;
-           }
+            }else{
+                $this->companyMessage = 'Error de base de datos al crear la compañía.';
+            }
         }catch(QueryException $e){
-        
-            $this->companyStatus = false;
+
             $this->companyMessage = DatabaseErrors::handle($e);
-            Log::info($this->companyMessage);
+            Log::info($this->companyMessage . ' error al crear la compañía.');
         }
     }
 }
