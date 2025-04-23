@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Http\Controllers\Company\Applications;
+namespace App\Http\Controllers\Companies\Applications;
 
 use Illuminate\Support\Facades\Log;
-use App\Http\Controllers\Company\Applications\Company;
+use App\Http\Controllers\Companies\Applications\Company;
 use Illuminate\Database\QueryException;
 use App\ErrorHandler\DatabaseErrors;
 

@@ -1,7 +1,7 @@
 <?php
 
-namespace App\Http\Controllers\Company\Applications;
-use App\Http\Controllers\Company\Applications\Company;
+namespace App\Http\Controllers\Companies\Applications;
+use App\Http\Controllers\Companies\Applications\Company;
 
 class GetCompany extends Company
 {

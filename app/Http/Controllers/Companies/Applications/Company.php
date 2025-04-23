@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Company\Applications;
+namespace App\Http\Controllers\Companies\Applications;
 use App\Util\YobelORM;
 
 Abstract Class Company extends YobelORM
