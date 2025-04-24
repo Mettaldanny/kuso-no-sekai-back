@@ -1,9 +1,8 @@
 <?php
 
-namespace App\Http\Controllers\ProductBranch\Applications;
+namespace App\Http\Controllers\ProductsBranches\Applications;
 
-use Illuminate\Support\Facades\Log;
-use App\Http\Controllers\ProductBranch\Applications\ProductBranch;
+use App\Http\Controllers\ProductsBranches\Applications\ProductBranch;
 use Illuminate\Database\QueryException;
 use App\ErrorHandler\DatabaseErrors;
 
