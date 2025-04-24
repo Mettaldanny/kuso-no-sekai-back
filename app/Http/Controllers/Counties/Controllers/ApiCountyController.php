@@ -25,12 +25,12 @@ class ApiCountyController extends Controller
         $status = false;
 
         try{
-            $getCountry = new GetCountry();
+            $getCounty = new GetCounty();
 
             switch($id)
             {
                 case 'countiesByProvince':
-                    $getCountry->getCountyByParam('province_id', $request->get('Province'), 2);
+                    $getCounty->getCountyByParam('province_id', $request->get('Province'), 2);
 
                     if(count($getCounty->counties) > 0)
                     {

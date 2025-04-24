@@ -19,12 +19,12 @@ class UpdateCounty extends County
             {
                 $this->countyStatus = true;
             }else{
-                $this->countyMessage = 'No hay información que actualizar del país.';
+                $this->countyMessage = 'No hay información que actualizar del cantón.';
             }
         }catch(QueryException $e){
 
             $this->CountyMessage = DatabaseErrors::handle($e);
-            Log::info('Error al actualizar el país: ' . $this->CountyMessage);
+            Log::info('Error al actualizar el cantón: ' . $this->CountyMessage);
         }
     }
 }
