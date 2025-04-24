@@ -40,7 +40,7 @@ class UpdateProvinceController extends Controller
                         'province_code'     =>  $request->get('Code')
                     ]);
 
-                    $updateProvince->create();
+                    $updateProvince->update($id);
 
                     if($updateProvince->provinceStatus == true)
                     {
@@ -61,6 +61,35 @@ class UpdateProvinceController extends Controller
             'alert'     =>  $alert,
             'code'      =>  $code,
             'data'      =>  $data,
+            'messages'  =>  $messages,
+            'status'    =>  $status
+        ];
+    }
+
+    private function validateData($data)
+    {
+        $status = true;
+        $messages = [];
+
+        $rules = [
+            'Country'   =>  'required',
+            'Name'      =>  'required',
+        ];
+
+        $customMessages = [
+            'Country.required'  =>  'El país es requerido',
+            'Name.required'     =>  'El nombre es requerido',
+        ];
+
+        $validator = Validator::make($data, $rules, $messages);
+
+        if($validator->fails())
+        {
+            $messages = $validator->errors()->all();
+            $status = false;
+        }
+
+        return [
             'messages'  =>  $messages,
             'status'    =>  $status
         ];

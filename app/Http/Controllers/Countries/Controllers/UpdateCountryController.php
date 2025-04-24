@@ -41,7 +41,7 @@ class UpdateCountryController extends Controller
                         'country_currency'  =>  $request->get('Currency')
                     ]);
     
-                    $updateCountry->update();
+                    $updateCountry->update($id);
     
                     if($updateCountry->countryStatus == true)
                     {

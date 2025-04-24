@@ -27,7 +27,7 @@ class CreateCountyController extends Controller
             }else{
 
                 $getCounty = new GetCounty();
-                $getCounty->getCountyByParams('p.province_id', $request->get('Province'), 'county_name', $request->get('Name'), 1);
+                $getCounty->getCountyByParams('province_id', $request->get('Province'), 'county_name', $request->get('Name'), 1);
 
                 if($getCounty->county == null)
                 {

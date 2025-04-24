@@ -28,4 +28,12 @@ class GetCounty extends County
         $this->sql->where($param, $value);
         $this->objectPaginate($paginate);
     }
+
+    public function getCountyByParams($param, $value, $param2, $value2, $paginate, $select = ['*'])
+    {
+        $this->initConsult($select);
+        $this->sql->where($param, $value)
+                    ->where($param2, $value2);
+        $this->objectPaginate($paginate);
+    }
 }
