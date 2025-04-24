@@ -1,8 +1,10 @@
 <?php
 
 namespace App\Http\Controllers\Customers\Applications;
+
 use App\Http\Controllers\Customers\Applications\Customer;
-use Illuminate\Support\Facades\Log;
+use Illuminate\Database\QueryException;
+use App\ErrorHandler\DatabaseErrors;
 
 class UpdateCustomer extends Customer
 {
@@ -12,14 +14,15 @@ class UpdateCustomer extends Customer
       $this->sql->where('customer_id', $id);
 
       try {
-          if($this->sql->update($this->customer)){
-              $this->customerStatus = true;
-          }else{
-              $this->customerStatus = false;
-          }
-      }catch(Exception $error){
-          Log::info($error);
-          $this->customerStatus = false;
+            if($this->sql->update($this->customer))
+            {
+                $this->customerStatus = true;
+            }else{
+                $this->customerMessage = 'No hay información que actualizar del cliente.';
+            }
+      }catch(QueryException $error){
+          \Log::info($error);
+          $this->customerMessage = DatabaseErrors::handle($error);
       }
     }
 }
