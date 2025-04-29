@@ -42,7 +42,7 @@ class ApiCountyController extends Controller
                 break;
             }
         }catch(\Exception $e){
-            \log::info($e);
+            \Log::info($e);
         }
 
         return [
