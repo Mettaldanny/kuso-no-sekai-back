@@ -14,7 +14,7 @@ class CreateProductController extends Controller
   public function store(Request $request)
   {
     $status = false;
-    $alert = 'Se ha producido un error al crear el producto, intente nuevamente';
+    $alert = 'Se ha producido un error al crear el producto, intente nuevamente.';
     $data = [];
     $messages = [];
 
@@ -37,7 +37,7 @@ class CreateProductController extends Controller
     
             if($product->productStatus == true)
             {
-              $alert = 'Se ha creado correctamente el producto';
+              $alert = 'Se ha creado correctamente el producto.';
               $data = $product->product;
               $status = true;
             }else{
@@ -68,17 +68,15 @@ class CreateProductController extends Controller
     $messages = [];
 
     $customMessages = [
-      'Code.required'     =>    'El código del producto es requerido',
-      'Name.required'     =>    'El nombre del producto es requerido',
-      'Quantity.required' =>    'La cantidad del producto es requerida',
-      'Price.required'    =>    'El precio del producto es requerido',
-      'Category.required' =>    'La categoría del producto es requerida'
+      'Code.required'     =>    'El código del producto es requerido.',
+      'Name.required'     =>    'El nombre del producto es requerido.',
+      'Price.required'    =>    'El precio del producto es requerido.',
+      'Category.required' =>    'La categoría del producto es requerida.'
     ];
 
     $rules = [
       'Code'      =>  'required',
       'Name'      =>  'required',
-      'Quantity'  =>  'required',
       'Price'     =>  'required',
       'Category'  =>  'required'
     ];
