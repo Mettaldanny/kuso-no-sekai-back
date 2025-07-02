@@ -34,12 +34,29 @@ class CreateInventoryMovementController extends Controller
 
                 if($getProduct->product != null)
                 {
-                    $createInventoryMovement = new CreateInventoryMovement($request->all());
+                    if($request->get('Type') == 'Ingreso')
+                    {
+                        $stock = $getProduct->product->product_quantity + $request->get('Quantity');
+                    }else{
+                        $stock = $getProduct->product->product_quantity - $request->get('Quantity');
+                    }
+
+                    $createInventoryMovement = new CreateInventoryMovement([
+                        'Product'       =>  $request->get('Product'),
+                        'User'          =>  $request->get('User'),
+                        'Type'          =>  $request->get('Type'),
+                        'Quantity'      =>  $request->get('Quantity'),
+                        'Price'         =>  $request->get('Price'),
+                        'Reason'        =>  $request->get('Reason'),
+                        'Reference'     =>  $request->get('Reference'),
+                        'Stock'         =>  $stock
+                    ]);
+
                     $createInventoryMovement->create();
     
                     if($createInventoryMovement->inventoryMovementStatus == true)
                     {
-                        $updateProduct = new UpdateProduct(['product_quantity' =>  $request->get('Quantity')]);
+                        $updateProduct = new UpdateProduct(['product_quantity' =>  $stock]);
                         $updateProduct->update($request->get('Product'));
     
                         if($updateProduct->productStatus == true)
