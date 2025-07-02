@@ -45,13 +45,16 @@ class CreateOrderController extends Controller
                 $newSequential = str_pad($request->get('branch'), 3, '0', STR_PAD_LEFT) .  str_pad($sequential, 5, '0', STR_PAD_LEFT);
 
                 $dataCreate = [
-                    'Number'        =>  $newSequential,
-                    'Issue_date'    =>  Carbon::now(),
-                    'Tip'           =>  $request->get('Tip'),
-                    'Customer'      =>  $request->get('Customer'),
-                    'Branch'        =>  $request->get('Branch'),
-                    'Payment'       =>  $request->get('Payment'),
-                    'User'          =>  $request->get('User')
+                    'Number'            =>  $newSequential,
+                    'Issue_Date'        =>  Carbon::now(),
+                    'Tip'               =>  $request->get('Tip'),
+                    'Customer'          =>  $request->get('Customer'),
+                    'Branch'            =>  $request->get('Branch'),
+                    'Payment'           =>  $request->get('Payment'),
+                    'User'              =>  $request->get('User'),
+                    'Gross_Total'       =>  $request->get('GrossTotal'),
+                    'Order_Disccount'   =>  $request->get('Disccount'),
+                    'Net_Total'         =>  $request->get('Total')
                 ];
 
                 $createOrder = new CreateOrder($dataCreate);
@@ -69,7 +72,8 @@ class CreateOrderController extends Controller
                             'Product'   =>  $detail['Product'],
                             'Quantity'  =>  $detail['Quantity'],
                             'Price'     =>  $detail['Price'],
-                            'Disccount' =>  $detail['Disccount']
+                            'Disccount' =>  $detail['Disccount'],
+                            'Subtotal'  =>  $detail['Subtotal']
                         ];
 
                         $createOrderDetail = new CreateOrderDetail($detailCreate);
@@ -97,7 +101,7 @@ class CreateOrderController extends Controller
     
                         $createSequential->create();
 
-                        UpdateStock::dispatchAfterResponse($details);
+                        UpdateStock::dispatchAfterResponse($details, $createOrder->order->order_id, $request->get('User'));
                     }
                 }else{
                     $messages [] = $createOrder->orderMessage;

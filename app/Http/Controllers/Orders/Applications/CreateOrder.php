@@ -6,7 +6,7 @@ use App\Http\Controllers\Orders\Applications\Order;
 use Illuminate\Database\QueryException;
 use App\ErrorHandler\DatabaseErrors;
 
-class CreateOrder extends Orders
+class CreateOrder extends Order
 {
     public function create()
     {
@@ -18,6 +18,9 @@ class CreateOrder extends Orders
         $order->branch_id           =   $this->order['Branch'];
         $order->payment_method_id   =   $this->order['Payment'];
         $order->user_id             =   $this->order['User'];
+        $order->order_gross_total   =   $this->order['Gross_Total'];
+        $order->order_disccount     =   $this->order['Order_Disccount'];
+        $order->order_net_total     =   $this->order['Net_Total'];
 
         try{
 
