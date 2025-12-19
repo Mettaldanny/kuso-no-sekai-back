@@ -1,10 +1,10 @@
 <?php
 
 namespace App\Http\Controllers\Branch\Applications;
-use Illuminate\Support\Facades\Log;
-use App\Http\Controllers\Branch\Applications\Branch;
-use Illuminate\Database\QueryException;
+
 use App\ErrorHandler\DatabaseErrors;
+use Illuminate\Database\QueryException;
+use App\Http\Controllers\Branch\Applications\Branch;
 
 class UpdateBranch extends Branch
 {
@@ -14,12 +14,16 @@ class UpdateBranch extends Branch
         $this->sql->where('branch_id', $id);
         
         try{
-            if ($this->sql->update($this->branch)) {
+            if ($this->sql->update($this->branch))
+            {
                 $this->branchStatus = true;
+            }else{
+                $this->branchMessage = "No existe cambios que realizar en la sucursal.";
             }
-        }catch(QueryException $e){    
+        }catch(QueryException $e){
+
             $this->branchMessage = DatabaseErrors::handle($e);
-            Log::info($this->branchMessage);
+            \Log::info($e);
         }
     }
 }
