@@ -1,9 +1,9 @@
 <?php
 
 namespace App\Http\Controllers\Branch\Applications;
-use App\Util\YobelORM;
+use App\Util\Orm;
 
-Abstract Class Branch extends YobelORM
+Abstract Class Branch extends Orm
 {
     public $branch = null;
     public $branches = [];

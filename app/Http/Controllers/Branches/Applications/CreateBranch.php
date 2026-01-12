@@ -1,10 +1,10 @@
 <?php
 
 namespace App\Http\Controllers\Branch\Applications;
-use Illuminate\Support\Facades\Log;
-use App\Http\Controllers\Branch\Applications\Branch;
-use Illuminate\Database\QueryException;
+
 use App\ErrorHandler\DatabaseErrors;
+use Illuminate\Database\QueryException;
+use App\Http\Controllers\Branch\Applications\Branch;
 
 class CreateBranch extends Branch
 {
@@ -28,7 +28,7 @@ class CreateBranch extends Branch
             }
         }catch(QueryException $e){
             $this->branchMessage = DatabaseErrors::handle($e);
-            Log::info($this->branchMessage . ' error en la creación de sucursales.');
+            \Log::info($this->branchMessage . ' error en la creación de sucursales.');
         }
     }
 }
