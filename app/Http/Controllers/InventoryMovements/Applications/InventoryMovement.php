@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers\InventoryMovements\Applications;
 
-use App\Utils\KusoORM;
+use App\Utils\Orm;
 
-Abstract Class InventoryMovement extends KusoORM
+Abstract Class InventoryMovement extends Orm
 {
     public $inventoryMovement = null;
     public $inventoryMovements = [];

@@ -2,18 +2,15 @@
 
 namespace App\Http\Controllers\Customers\Controllers;
 
-use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
+use App\Http\Controllers\Customers\Applications\GetCustomer;
 use App\Http\Controllers\Customers\Controllers\CreateCustomerController;
+use App\Http\Controllers\Customers\Controllers\DeleteCsustomerController;
 use App\Http\Controllers\Customers\Controllers\UpdateCustomerController;
 
 class ApiCustomerController extends Controller
 {
-    public function index()
-    {
-        //
-    }
-
     public function store(Request $request)
     {
         $customer  = new CreateCustomerController();
@@ -33,6 +30,7 @@ class ApiCustomerController extends Controller
 
     public function destroy(string $id)
     {
-        //
+        $customer = new DeleteCsustomerController();
+        return $customer->delete($id);
     }
 }

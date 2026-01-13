@@ -1,41 +1,38 @@
 <?php
 
-namespace App\Http\Controllers\Customers\Applications;
+namespace App\Http\Controllers\Orders\Applications;
 
-use App\Http\Controllers\Customers\Applications\Customer;
+use App\Http\Controllers\Orders\Applications\Order;
 
-
-class GetCustomer extends Customer
+class GetOrder extends Order
 {
     private function objectPaginate($paginate)
     {
-      if($paginate == 1)
-      {
-        if($this->customer = $this->endConsult(1))
+        if($paginate == 1)
         {
-          $this->customerStatus = true;
+            if($this->order = $this->endConsult(1))
+            {
+              $this->orderStatus = true;
+            }
+        }else{
+            if($this->orders = $this->endConsult($paginate))
+            {
+              $this->orderStatus = true;
+            }
         }
-      }else{
-        if($this->customers = $this->endConsult($paginate))
-        {
-          $this->customerStatus = true;
-        }
-      }
     }
 
-    public function getAllCustomers($paginate, $select = ['*'])
+    public function getAllOrders($paginate, $select = ['*'])
     {
-      $this->initConsult($select);
+        $this->initConsult($select);
 
-      $this->objectPaginate($paginate);
+        $this->objectPaginate($paginate);
     }
 
-    public function getCustomerByParam($param, $value, $paginate, $select = ['*'])
+    public function getOrderByParam($param, $value, $paginate, $select = ['*'])
     {
-      $this->initConsult($select);
-      $this->sql->where($param, $value);
-      $this->objectPaginate($paginate);
+        $this->initConsult($select);
+        $this->sql->where($param, $value);
+        $this->objectPaginate($paginate);
     }
-
-    
 }

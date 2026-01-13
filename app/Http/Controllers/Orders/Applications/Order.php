@@ -1,20 +1,21 @@
 <?php
 
-namespace App\Http\Controllers\Customers\Applications;
-use App\Utils\KusoORM;
+namespace App\Http\Controllers\Orders\Applications;
 
-Abstract Class Customer extends KusoORM
+use App\Utils\Orm;
+
+Abstract Class Order extends Orm
 {
-  public $customer = null;
-  public $customers = [];
-  public $customerStatus = false;
-  public $customerMessage = null;
+  public $order = null;
+  public $orders = [];
+  public $orderStatus = false;
+  public $orderMessage = null;
   public $model;
 
   public function __construct($data = [])
   {
-    $this->customer = $data;
-    $this->model = "App\Models\Customers";
+    $this->order = $data;
+    $this->model = "App\Models\Orders";
   }
 
   public function initConsult($select = ['*'])

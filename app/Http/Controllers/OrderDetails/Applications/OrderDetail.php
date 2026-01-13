@@ -1,9 +1,9 @@
 <?php
 
 namespace App\Http\Controllers\Customers\Applications;
-use App\Utils\KusoORM;
+use App\Utils\Orm;
 
-Abstract Class Customer extends KusoORM
+Abstract Class Customer extends Orm
 {
     public $orderDetail = null;
     public $orderDetails = [];

@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers\Orders\Applications;
 
-use App\Http\Controllers\Orders\Applications\Order;
-use Illuminate\Database\QueryException;
 use App\ErrorHandler\DatabaseErrors;
+use Illuminate\Database\QueryException;
+use App\Http\Controllers\Orders\Applications\Order;
 
 class UpdateOrder extends Order
 {
@@ -16,9 +16,9 @@ class UpdateOrder extends Order
       try {
             if($this->sql->update($this->order))
             {
-              $this->orderStatus = true;
+                $this->orderStatus = true;
             }else{
-              $this->orderMessage = 'No existen información para actualizar en la órden.';
+                $this->orderMessage = 'No existen información para actualizar en la órden.';
             }
       }catch(QueryException $error){
             $this->orderMessage = DatabaseErrors::handle($error);

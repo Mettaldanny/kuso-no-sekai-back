@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers\Customers\Applications;
 
-use App\Http\Controllers\Customers\Applications\Customer;
-use Illuminate\Database\QueryException;
 use App\ErrorHandler\DatabaseErrors;
+use Illuminate\Database\QueryException;
+use App\Http\Controllers\Customers\Applications\Customer;
 
 class UpdateCustomer extends Customer
 {
@@ -21,8 +21,8 @@ class UpdateCustomer extends Customer
                 $this->customerMessage = 'No hay información que actualizar del cliente.';
             }
       }catch(QueryException $error){
-          \Log::info($error);
-          $this->customerMessage = DatabaseErrors::handle($error);
+            \Log::info($error);
+            $this->customerMessage = DatabaseErrors::handle($error);
       }
     }
 }

@@ -16,9 +16,9 @@ class DeleteOrder extends Order
       try {
             if($this->sql->delete($this->order))
             {
-              $this->orderStatus = true;
+                $this->orderStatus = true;
             }else{
-              $this->orderMessage = 'Error en la base de datos al eliminar la órden.';
+                $this->orderMessage = 'Error en la base de datos al eliminar la órden.';
             }
       }catch(QueryException $error){
             $this->orderMessage = DatabaseErrors::handle($error);

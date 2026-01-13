@@ -2,11 +2,10 @@
 
 namespace App\Http\Controllers\Customers\Applications;
 
-use App\Http\Controllers\Customers\Applications\Customer;
 use Illuminate\Support\Str;
-use Illuminate\Support\Facades\Log;
-use Illuminate\Database\QueryException;
 use App\ErrorHandler\DatabaseErrors;
+use Illuminate\Database\QueryException;
+use App\Http\Controllers\Customers\Applications\Customer;
 
 class CreateCustomer extends Customer
 {
