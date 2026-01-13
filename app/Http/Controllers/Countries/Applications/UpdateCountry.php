@@ -2,10 +2,9 @@
 
 namespace App\Http\Controllers\Countries\Applications;
 
-use Illuminate\Support\Facades\Log;
-use App\Http\Controllers\Countries\Applications\Country;
-use Illuminate\Database\QueryException;
 use App\ErrorHandler\DatabaseErrors;
+use Illuminate\Database\QueryException;
+use App\Http\Controllers\Countries\Applications\Country;
 
 class UpdateCountry extends Country
 {
@@ -24,7 +23,7 @@ class UpdateCountry extends Country
         }catch(QueryException $e){
 
             $this->CountryMessage = DatabaseErrors::handle($e);
-            Log::info('Error al actualizar el país: ' . $this->CountryMessage);
+            \Log::info('Error al actualizar el país: ' . $this->CountryMessage);
         }
     }
 }

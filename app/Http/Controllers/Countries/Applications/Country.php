@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers\Countries\Applications;
 
-use App\Util\YobelORM;
+use App\Util\Orm;
 
-Abstract Class Country extends YobelORM
+Abstract Class Country extends Orm
 {
     public $country = null;
     public $countries = [];

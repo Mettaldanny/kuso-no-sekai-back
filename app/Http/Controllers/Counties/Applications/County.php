@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers\Counties\Applications;
 
-use App\Util\YobelORM;
+use App\Util\Orm;
 
-Abstract Class County extends YobelORM
+Abstract Class County extends Orm
 {
     public $county = null;
     public $counties = [];

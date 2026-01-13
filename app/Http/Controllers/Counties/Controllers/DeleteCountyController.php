@@ -35,9 +35,16 @@ class DeleteCountyController extends Controller
                     $status = true;
                 }
             }
-        }catch(Exception $e){
+        }catch(\Exception $e){
             \Log::info($e);
             $messages [] = $e->getMessage();
         }
+
+        return [
+            'alert'     =>  $alert,
+            'data'      =>  $data,
+            'messages'  =>  $messages,
+            'status'    =>  $status
+        ];
     }
 }
