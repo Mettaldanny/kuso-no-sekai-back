@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers\Brands\Controllers;
 
-use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
+use App\Http\Controllers\Brands\Applications\GetBrand;
+use App\Http\Controllers\Brands\Applications\DeleteBrand;
 
 class DeleteBrandController extends Controller
 {
@@ -30,6 +32,8 @@ class DeleteBrandController extends Controller
                 {
                     $alert = "Se ha eliminado correctamente la marca.";
                     $status = true;
+                }else{
+                    $messages [] = "No existe el registro para eliminar.";
                 }
             }
         }catch (\Exception $e){
