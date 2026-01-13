@@ -2,10 +2,11 @@
 
 namespace App\Http\Controllers\Counties\Controllers;
 
-use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
 use App\Http\Controllers\Counties\Applications\GetCounty;
 use App\Http\Controllers\Counties\Controllers\CreateCountyController;
+use App\Http\Controllers\Counties\Controllers\DeleteCountyController;
 use App\Http\Controllers\Counties\Controllers\UpdateCountyController;
 
 class ApiCountyController extends Controller
@@ -62,6 +63,7 @@ class ApiCountyController extends Controller
 
     public function destroy(string $id)
     {
-        //
+        $county = new DeleteCountyController();
+        return $county->delete($id);
     }
 }
