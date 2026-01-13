@@ -1,25 +1,26 @@
 <?php
 
 namespace App\Http\Controllers\Products\Applications;
-use App\Utils\KusoORM;
 
-Abstract Class Product extends KusoORM
+use App\Util\Orm;
+
+Abstract Class Product extends Orm
 {
-  public $product = null;
-  public $products = [];
-  public $productStatus = false;
-  public $productMessage = null;
-  public $model;
+    public $product;
+    public $products;
+    public $productStatus;
+    public $productMessage;
+    public $model;
 
-  public function __construct($data = [])
-  {
-    $this->product = $data;
-    $this->model = "App\Models\Products";
-  }
+    public function __construct($data = [])
+    {
+        $this->product = $data;
+        $this->model = "APpp\Models\Products";
+    }
 
-  public function initConsult($select = ['*'])
-  {
-    $this->sql = $this->model::select($select);
-  }
+    public function initConsult($select = ['*'])
+    {
+        $this->sql = $this->model::select($select);
+    }
 
 }
