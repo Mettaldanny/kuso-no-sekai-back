@@ -15,7 +15,7 @@ Abstract Class Product extends Orm
     public function __construct($data = [])
     {
         $this->product = $data;
-        $this->model = "APpp\Models\Products";
+        $this->model = "App\Models\Products";
     }
 
     public function initConsult($select = ['*'])
