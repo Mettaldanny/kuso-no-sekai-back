@@ -28,4 +28,12 @@ class GetBrand extends Brand
         $this->sql->where($param, $value);
         $this->objectPaginate($paginate);
     }
+
+    public function getBrandOfProductByParam($param, $value, $paginate, $select = ['*'])
+    {
+        $this->initConsult($select);
+        $this->sql->where($param, $value)
+                    ->join('products as p', 'p.brand_id', 'brands.brand_id');
+        $this->objectPaginate($paginate);
+    }
 }
