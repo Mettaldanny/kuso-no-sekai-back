@@ -1,9 +1,10 @@
 <?php
 
 namespace App\Http\Controllers\Companies\Applications;
-use App\Util\YobelORM;
 
-Abstract Class Company extends YobelORM
+use App\Util\Orm;
+
+Abstract Class Company extends Orm
 {
     public $company = null;
     public $companies = [];

@@ -2,10 +2,9 @@
 
 namespace App\Http\Controllers\Companies\Applications;
 
-use Illuminate\Support\Facades\Log;
-use App\Http\Controllers\Companies\Applications\Company;
-use Illuminate\Database\QueryException;
 use App\ErrorHandler\DatabaseErrors;
+use Illuminate\Database\QueryException;
+use App\Http\Controllers\Companies\Applications\Company;
 
 class UpdateCompany extends Company
 {
@@ -23,7 +22,7 @@ class UpdateCompany extends Company
             }
         }catch(QueryException $e){
             $this->companyMessage = DatabaseErrors::handle($e);
-            Log::info('Error al actualizar la compañía: ' . $this->companyMessage);
+            \Log::info('Error al actualizar la compañía: ' . $this->companyMessage);
         }
     }
 }
