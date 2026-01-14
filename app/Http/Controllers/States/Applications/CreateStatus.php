@@ -1,9 +1,9 @@
 <?php
 
 namespace App\Http\Controllers\States\Applications;
+
 use App\Http\Controllers\States\Applications\States;
 use Illuminate\Support\Str;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Database\QueryException;
 use App\ErrorHandler\DatabaseErrors;
 
@@ -22,7 +22,7 @@ class CreateStatus extends Status
             }
         }catch(QueryException $e){
             $this->statusMessage = DatabaseErrors::handle($e);
-            Log::warning($this->statusMessage);
+            \Log::warning($this->statusMessage);
         }
     }
 }

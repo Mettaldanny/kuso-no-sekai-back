@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers\Provinces\Applications;
 
-use App\Util\YobelORM;
+use App\Util\Orm;
 
-Abstract Class Province extends YobelORM
+Abstract Class Province extends Orm
 {
     public $province = null;
     public $provinces = [];
@@ -15,7 +15,7 @@ Abstract Class Province extends YobelORM
     public function __construct($data = [] )
     {
         $this->province = $data;
-        $this->model = "App\Models\Province";
+        $this->model = "App\Models\Provinces";
     }
 
     public function initConsult($select = ['*'])

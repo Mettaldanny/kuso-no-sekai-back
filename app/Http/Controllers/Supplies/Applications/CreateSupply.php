@@ -1,11 +1,11 @@
 <?php
 
 namespace App\Http\Controllers\Supplies\Applications;
-use App\Http\Controllers\Supplies\Applications\Supply;
-use Illuminate\Support\Facades\Log;
+
 use Illuminate\Support\Str;
-use Illuminate\Database\QueryException;
 use App\ErrorHandler\DatabaseErrors;
+use Illuminate\Database\QueryException;
+use App\Http\Controllers\Supplies\Applications\Supply;
 
 
 class CreateSupply extends Supply
@@ -24,12 +24,11 @@ class CreateSupply extends Supply
           {
             $this->supplyStatus = true;
             $this->supply = $supply;
-
           }
         }catch(QueryException $error) {
           
           $this->supplyMessage = DatabaseErrors::handle($error);
-          Log::info($this->supplyMessage);
+          \Log::info($this->supplyMessage);
         }
     }
 }

@@ -1,9 +1,11 @@
 <?php
 
 namespace App\Http\Controllers\Users\Applications;
-use App\Http\Controllers\Users\Applications\User;
+
 use Illuminate\Support\Str;
-use Illuminate\Support\Facades\Log;
+use App\ErrorHandler\DatabaseErrors;
+use Illuminate\Database\QueryException;
+use App\Http\Controllers\Users\Applications\User;
 
 class CreateUser extends User
 {
@@ -22,16 +24,14 @@ class CreateUser extends User
         $user->rol_id     =  $this->user['Rol'];
 
        try {
-         if($user->save()){
-           $this->userStatus = true;
-           $this->user = $user;
-
-         }else{
-           $this->userStatus = false;
-         }
-       }catch(Exception $error) {
-         Log::info($error);
-         $this->userStatus = false;
+            if($user->save())
+            {
+                $this->userStatus = true;
+                $this->user = $user;
+            }
+       }catch(QueryException $error) {
+            \Log::info($error);
+            $this->userMessage = DatabaseErrors::handle($error);
        }
     }
 }

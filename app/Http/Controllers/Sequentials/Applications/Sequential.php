@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers\Sequentials\Applications;
 
-use App\Utils\KusoORM;
+use App\Utils\Orm;
 
-Abstract Class Sequential extends KusoORM
+Abstract Class Sequential extends Orm
 {
     public $sequential = null;
     public $sequentials = [];

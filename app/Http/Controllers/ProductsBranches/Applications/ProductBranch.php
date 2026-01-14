@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers\ProductsBranches\Applications;
 
-use App\Util\YobelORM;
+use App\Util\Orm;
 
-Abstract Class ProductBranch extends YobelORM
+Abstract Class ProductBranch extends Orm
 {
     public $productBranch = null;
     public $productsBranches = [];
@@ -15,7 +15,7 @@ Abstract Class ProductBranch extends YobelORM
     public function __construct($data = [] )
     {
         $this->productBranch = $data;
-        $this->model = "App\Models\ProductBranch";
+        $this->model = "App\Models\ProductsBranches";
     }
 
     public function initConsult($select = ['*'])

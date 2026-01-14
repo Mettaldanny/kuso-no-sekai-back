@@ -1,9 +1,10 @@
 <?php
 
 namespace App\Http\Controllers\Supplies\Applications;
-use App\Utils\KusoORM;
 
-Abstract Class Supply extends KusoORM
+use App\Utils\Orm;
+
+Abstract Class Supply extends Orm
 {
   public $supply = null;
   public $supplies = [];

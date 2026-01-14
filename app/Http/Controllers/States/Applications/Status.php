@@ -1,9 +1,9 @@
 <?php
 
 namespace App\Http\Controllers\States\Applications;
-use App\Utils\KusoORM;
+use App\Utils\Orm;
 
-Abstract Class Status extends KusoORM
+Abstract Class Status extends Orm
 {
   public $status = null;
   public $states = [];
