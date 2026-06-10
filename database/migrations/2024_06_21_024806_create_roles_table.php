@@ -6,21 +6,21 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('roles', function (Blueprint $table) {
-            $table->id();
-            $table->string('name');
+            $table->id('role_id');
+            $table->string('role_name',20);
+            $table->string('role_description',255)->nullable();
+            $table->boolean('is_system')->default(true);
+            $table->tinyInteger('role_status')->default(1);
+            $table->unsignedBigInteger('company_id')->nullable();
             $table->timestamps();
+            $table->foreign('company_id')->references('company_id')->on('companies');
+            $table->unique(['company_id', 'role_name']);
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('roles');

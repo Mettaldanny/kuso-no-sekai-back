@@ -2,21 +2,26 @@
 
 namespace Database\Seeders;
 
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+
+use Database\Seeders\ModuleSeeder;
+use Database\Seeders\PermissionSeeder;
+
+use Database\Seeders\Security\SuperAdminRoleSeeder;
+use Database\Seeders\Security\SuperAdminUserSeeder;
+use Database\Seeders\Security\SuperAdminPermissionSeeder;
 
 class DatabaseSeeder extends Seeder
 {
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // \App\Models\User::factory(10)->create();
+        $this->call([
+            ModuleSeeder::class,
+            PermissionSeeder::class,
 
-        // \App\Models\User::factory()->create([
-        //     'name' => 'Test User',
-        //     'email' => 'test@example.com',
-        // ]);
+            SuperAdminRoleSeeder::class,
+            SuperAdminUserSeeder::class,
+            SuperAdminPermissionSeeder::class,
+        ]);
     }
 }

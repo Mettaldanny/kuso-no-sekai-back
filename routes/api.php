@@ -2,6 +2,7 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Auth\Controllers\AuthController;
 use App\Http\Controllers\Auth\Controllers\LoginController;
 use App\Http\Controllers\Auth\Controllers\LogoutController;
 use App\Http\Controllers\Orders\Controllers\ApiOrderController;
@@ -33,4 +34,13 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     Route::resource('company', ApiCompanyController::class);
     Route::resource('order', ApiOrderController::class);
     Route::resource('product', ApiProductController::class);
+});
+
+Route::middleware('auth:sanctum')->post('/company/switch', [CompanyContextController::class,'switch']);
+Route::prefix('auth')->group(function () {
+    Route::post('login', [AuthController::class, 'login']);
+    Route::middleware('auth:sactum')->group(function () {
+        Route::get('me', [AuthController::class, 'me']);
+        Route::post('logout', [AuthController::class, 'logout']);
+    });
 });
