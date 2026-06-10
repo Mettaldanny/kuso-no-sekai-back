@@ -19,12 +19,13 @@ class UserRole extends Model
 
     protected $fillable = [
         'user_id',
-        'role_id',
-        'created_at'
+        'company_id',
+        'role_id'
     ];
 
     protected $casts = [
-        'created_at' => 'datetime'
+        'created_at'    =>  'datetime',
+        'updated_at'    =>  'datetime'
     ];
 
     public function user()

@@ -42,6 +42,8 @@ class User extends Authenticatable
             'company_users',
             'user_id',
             'company_id'
+        )->withPivot(
+            'company_user_status'
         );
     }
 

@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
+use App\Http\Requests\Company\SwitchCompanyRequest;
 
 class AuthController extends Controller
 {
@@ -100,6 +101,20 @@ class AuthController extends Controller
 
         return response()->json([
             'message' => 'Todas las sesiones fueron cerradas.'
+        ]);
+    }
+
+    public function switchCompany(SwitchCompanyRequest $request): JsonResponse
+    {
+        $user = $this->authService->switchCompany(
+            $request->user(),
+            $request->company_id
+        );
+
+        return response()->json([
+            'success'   =>  true,
+            'message'   =>  'Compañía cambiada correctamente.',
+            'user'      =>  new AuthUserResource($user)
         ]);
     }
 }
